@@ -1,6 +1,6 @@
 [package]
 name = "sleepy-launcher"
-version = "1.9.3"
+version = "1.9.4"
 description = "Sleepy launcher"
 authors = [
     "Nikita Podvirnyi <krypt0nn@dawn.wine>",
