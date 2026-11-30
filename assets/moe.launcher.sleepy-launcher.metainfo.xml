@@ -49,6 +49,12 @@
   </categories>
   <content_rating type="oars-1.1" />
   <releases>
+    <release version="1.9.4" date="2026-11-30">
+      <description>
+        <p>Fixed predownload downloading to /tmp instead of configured temporary directory</p>
+        <p>Fixed error formatting for insufficient free space</p>
+      </description>
+    </release>
     <release version="1.9.3" date="2026-11-11">
       <description>
         <p>Fixed game repair</p>

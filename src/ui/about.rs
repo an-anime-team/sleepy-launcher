@@ -109,7 +109,8 @@ impl SimpleComponent for AboutDialog {
                 <p>Fixed</p>
 
                 <ul>
-                    <li>Fixed game repair</li>
+                    <li>Fixed predownload downloading to /tmp instead of configured temporary directory</li>
+                    <li>Fixed error formatting for insufficient free space</li>
                 </ul>
             "#
         }
