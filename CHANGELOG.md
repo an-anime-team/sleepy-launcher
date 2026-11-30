@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.9.4] - 2026-11-30
+
+### Fixed
+
+- Fixed predownload downloading to /tmp instead of configured temporary directory
+- Fixed error formatting for insufficient free space
+
 ## [1.9.3] - 2026-11-11
 
 ### Fixed
@@ -238,7 +245,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 <br>
 
-[unreleased]: https://github.com/an-anime-team/sleepy-launcher/compare/1.9.3...next
+[unreleased]: https://github.com/an-anime-team/sleepy-launcher/compare/1.9.4...next
+[1.9.4]: https://github.com/an-anime-team/sleepy-launcher/compare/1.9.3...1.9.4
 [1.9.3]: https://github.com/an-anime-team/sleepy-launcher/compare/1.9.2...1.9.3
 [1.9.2]: https://github.com/an-anime-team/sleepy-launcher/compare/1.9.1...1.9.2
 [1.9.1]: https://github.com/an-anime-team/sleepy-launcher/compare/1.9.0...1.9.1

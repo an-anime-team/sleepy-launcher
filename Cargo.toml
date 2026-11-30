@@ -23,7 +23,7 @@ glib-build-tools = "0.22.8"
 
 [dependencies.anime-launcher-sdk]
 git = "https://github.com/an-anime-team/anime-launcher-sdk"
-tag = "1.38.2"
+tag = "1.38.3"
 features = ["all", "zzz"]
 
 # path = "../anime-launcher-sdk" # ! for dev purposes only
@@ -35,7 +35,7 @@ relm4 = { version = "0.11", features = ["macros", "libadwaita"] }
 gtk = { package = "gtk4", version = "0.11", features = ["v4_16"] }
 adw = { package = "libadwaita", version = "0.9", features = ["v1_5"] }
 
-rfd = "0.17"
+rfd = "0.18"
 open = "5.4"
 whatadistro = "0.1.0"
 
