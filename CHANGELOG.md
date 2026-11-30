@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- Fixed predownload downloading to /tmp instead of configured temporary directory
+- Fixed error formatting for insufficient free space
+
 ## [1.9.3] - 2026-11-11
 
 ### Fixed
