@@ -1269,6 +1269,7 @@ impl SimpleComponent for App {
                         .launcher
                         .temp
                         .unwrap_or_else(std::env::temp_dir);
+                    game = game.with_temp_folder(tmp.clone());
 
                     self.downloading = true;
 
