@@ -1075,3 +1075,7 @@ tr = "Wayland kullanılamıyor. Flatpak kullanıyorsanız, uygulamanın Flatseal
 uk = "Wayland недоступний. Якщо ви використовуєте Flatpak, переконайтеся, що застосунок має доступ до сокета Wayland через Flatseal."
 vi = "Wayland không khả dụng. Nếu dùng Flatpak, hãy đảm bảo ứng dụng có thể truy cập socket Wayland từ Flatseal."
 zh-cn = "Wayland 不可用。如果使用 Flatpak，请确保应用可以通过 Flatseal 访问 Wayland 套接字。"
+
+[ntsync-unavailable]
+en = "NTSync is unavailable, check whether the ntsync kernel module is loaded"
+ru = "NTSync недоступен, проверьте что модуль ядра ntsync загружен"
