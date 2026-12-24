@@ -18,12 +18,10 @@
 // along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 use adw::prelude::*;
-
 use anime_launcher_sdk::config::ConfigExt;
 use anime_launcher_sdk::zzz::config::Config;
 use anime_launcher_sdk::config::schema_blanks::prelude::*;
 use anime_launcher_sdk::is_available;
-
 use enum_ordinalize::Ordinalize;
 
 pub mod game;
@@ -158,12 +156,27 @@ impl SimpleAsyncComponent for EnhancementsApp {
 
                     set_selected: CONFIG.game.wine.sync.ordinal() as u32,
 
-                    connect_selected_notify => |row| unsafe {
+                    connect_selected_notify[ntsync_warning_image] => move |row| unsafe {
                         if is_ready() && let Ok(mut config) = Config::get() {
                             config.game.wine.sync = WineSync::from_ordinal_unsafe(row.selected() as i8);
 
+                            if config.game.wine.sync == WineSync::NTSync && !std::fs::exists("/dev/ntsync").unwrap_or(false) {
+                                ntsync_warning_image.set_visible(true)
+                            } else {
+                                ntsync_warning_image.set_visible(false)
+                            }
+
                             Config::update(config);
                         }
+                    },
+
+                    #[name = "ntsync_warning_image"]
+                    add_suffix = &gtk::Image::from_icon_name("dialog-warning-symbolic") {
+                        set_tooltip: &i18n!("ntsync-unavailable"),
+                        add_css_class: "warning",
+                        set_visible:
+                            CONFIG.game.wine.sync == WineSync::NTSync
+                            && !std::fs::exists("/dev/ntsync").unwrap_or(false)
                     }
                 },
 
@@ -520,9 +533,9 @@ impl SimpleAsyncComponent for EnhancementsApp {
         let widgets = view_output!();
 
         if !is_wayland_available() {
-            widgets.winewayland_row.set_tooltip_text(
-                Some(&i18n!("winewayland-unavailable-tooltip"))
-            );
+            widgets
+                .winewayland_row
+                .set_tooltip_text(Some(&i18n!("winewayland-unavailable-tooltip")));
         }
 
         AsyncComponentParts {
@@ -536,7 +549,8 @@ impl SimpleAsyncComponent for EnhancementsApp {
             EnhancementsAppMsg::SetGamescopeParent => unsafe {
                 // I honestly don't care anymore.
                 #[allow(static_mut_refs)]
-                self.gamescope.widget()
+                self.gamescope
+                    .widget()
                     .set_transient_for(super::main::PREFERENCES_WINDOW.as_ref());
             },
 
